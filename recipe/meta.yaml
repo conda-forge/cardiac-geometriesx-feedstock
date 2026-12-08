@@ -1,6 +1,6 @@
 {% set name = "cardiac-geometriesx" %}
 {% set python_min = "3.12" %}
-{% set version = "0.23.2" %}
+{% set version = "0.25.0" %}
 
 
 package:
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/cardiac_geometriesx-{{ version }}.tar.gz
-  sha256: 8b8b2637c5aafea8fb03eac00a5c2a0056263ccfee056fc66c6ec33dd1965715
+  sha256: 9a01faa4d3faca256abc504ba806d068dd3550df88d67445aabb46ac05350f31
 
 build:
   number: 0
