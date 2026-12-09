@@ -18,7 +18,7 @@ build:
   python:
     entry_points:
       - "geox=cardiac_geometries.cli:app"
-  script: {{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
 requirements:
   host:
@@ -38,12 +38,12 @@ requirements:
 
 tests:
   - python:
-    imports:
-      - cardiac_geometries
-    pip_check: true
-    python_version:
-      - ${{ python_min }}.*
-      - "*"
+      imports:
+        - cardiac_geometries
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - files:
       source:
         - tests/
@@ -60,12 +60,11 @@ tests:
 
 
 about:
-  home: https://github.com/ComputationalPhysiology/cardiac-geometriesx
   summary: Cardiac-geometries for dolfinx
   license: MIT
   license_file: LICENSE
-  doc_url: https://computationalphysiology.github.io/cardiac-geometriesx/
-  dev_url: https://github.com/ComputationalPhysiology/cardiac-geometriesx
+  homepage: https://github.com/ComputationalPhysiology/cardiac-geometriesx
+  documentation: https://computationalphysiology.github.io/cardiac-geometriesx/
 
 extra:
   recipe-maintainers:
