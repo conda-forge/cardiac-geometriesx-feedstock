@@ -35,6 +35,7 @@ requirements:
     - libgl
     - ukb-atlas
     - fenicsx-ldrb
+    - toml
 
 tests:
   - python:
