@@ -1,0 +1,72 @@
+schema_version: 1
+
+context:
+  python_min: "3.12"
+  version: "0.25.0"
+
+package:
+  name: cardiac-geometriesx
+  version: ${{ version }}
+
+source:
+  url: https://github.com/ComputationalPhysiology/cardiac-geometriesx/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: c8e033baa67e74ba31a8bfeb2002aae68927acbb38e564eefe1bb9cf6272fb71
+
+build:
+  number: 0
+  noarch: python
+  python:
+    entry_points:
+      - "geox=cardiac_geometries.cli:app"
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - io4dolfinx
+    - structlog
+    - cardiac-geometries-core >=1.2.2
+    - scifem
+    - fenics-dolfinx
+    - libgl
+    - ukb-atlas
+    - fenicsx-ldrb
+    - toml
+
+tests:
+  - python:
+      imports:
+        - cardiac_geometries
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - files:
+      source:
+        - tests/
+        - pyproject.toml
+    requirements:
+      run:
+        - pytest
+        - pytest-cov
+        - pip
+    script:
+      content:
+        - geox --help
+        - pytest --log-cli-level=debug -vvs --maxfail 4 tests
+
+
+about:
+  summary: Cardiac-geometries for dolfinx
+  license: MIT
+  license_file: LICENSE
+  homepage: https://github.com/ComputationalPhysiology/cardiac-geometriesx
+  documentation: https://computationalphysiology.github.io/cardiac-geometriesx/
+
+extra:
+  recipe-maintainers:
+    - finsberg
