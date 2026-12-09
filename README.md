@@ -9,8 +9,6 @@ Package license: MIT
 
 Summary: Cardiac-geometries for dolfinx
 
-Development: https://github.com/ComputationalPhysiology/cardiac-geometriesx
-
 Documentation: https://computationalphysiology.github.io/cardiac-geometriesx/
 
 Current build status
