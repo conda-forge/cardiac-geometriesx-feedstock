@@ -22,11 +22,11 @@ build:
 
 requirements:
   host:
-    - python {{ python_min }}
+    - python ${{ python_min }}.*
     - pip
     - setuptools
   run:
-    - python >={{ python_min }}
+    - python >=${{ python_min }}
     - io4dolfinx
     - structlog
     - cardiac-geometries-core >=1.2.2
