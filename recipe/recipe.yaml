@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   python_min: "3.12"
-  version: "0.25.0"
+  version: "0.26.1"
 
 package:
   name: cardiac-geometriesx
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://github.com/ComputationalPhysiology/cardiac-geometriesx/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: c8e033baa67e74ba31a8bfeb2002aae68927acbb38e564eefe1bb9cf6272fb71
+  sha256: a7d1f09ff696ca0ad7c026c28dd1b49a2aba7968dd448006fac0c2e1e3057e28
 
 build:
   number: 0
