@@ -29,7 +29,7 @@ requirements:
     - python >=${{ python_min }}
     - io4dolfinx
     - structlog
-    - cardiac-geometries-core >=1.2.2
+    - cardiac-geometries-core >=2.3.0
     - scifem
     - fenics-dolfinx
     - libgl
